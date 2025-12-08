@@ -6,7 +6,7 @@ interface MovieCardProps {
 
 function MovieCard({ postarPath }: MovieCardProps) {
    return (
-    <div className="w-[170px] h-[250px] flex-shrink-0 overflow-hidden transition-transform duration-300 hover:scale-105">
+    <div className="w-[170px] h-[250px] shrink-0 overflow-hidden transition-transform duration-300 hover:scale-105">
       <img
         src={IMG_CDN + postarPath}
         alt="Movie poster"

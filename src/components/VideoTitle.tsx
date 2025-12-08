@@ -18,18 +18,20 @@ function VideoTitle({ title, overview }: videoTitleProps) {
   <button
     className="flex items-center gap-3 
                bg-white text-black 
-               px-8 py-3 
+               px-4 py-8 
                rounded-md font-bold text-lg
                shadow-[0_6px_18px_rgba(0,0,0,0.35)]
                hover:bg-[#e6e6e6] transition-all duration-200
                leading-normal"
     type="button"
-  >
-    <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+  > 
+  <div className="flex justify-between align-middle w-20 h-8">
+    <svg className="w-8 h-8 shrink-0" fill="currentColor" viewBox="0 0 24 24">
       <path d="M8 5v14l11-7z" />
     </svg>
 
     <span>Play</span>
+    </div>
   </button>
 
   {/* More Info Button */}
@@ -44,7 +46,7 @@ function VideoTitle({ title, overview }: videoTitleProps) {
                leading-normal"
     type="button"
   >
-    <svg className="w-6 h-6 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+    <svg className="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
       <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
     </svg>
 

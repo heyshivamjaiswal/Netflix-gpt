@@ -11,7 +11,9 @@ function MainContainer() {
   if (!movie?.id) return null;
 
    return (
-    <div className="relative w-full h-[85vh]">
+    <div className="relative w-full h-[80vh]
+     inset-0 bg-linear-to-b 
+      from-black/40 via-black/20 to-transparent pointer-events-non">
       <VideoBackground movieId={movie.id} />
       <VideoTitle title={movie.title} overview={movie.overview} />
 
