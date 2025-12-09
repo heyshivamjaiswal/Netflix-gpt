@@ -24,7 +24,7 @@ export default function AnimatedTitle({
           ${titleClassName}
         `}
       >
-        NetflixGPT
+        CineMind
       </motion.h1>
 
       <div className="relative">

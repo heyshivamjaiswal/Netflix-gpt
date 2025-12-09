@@ -10,3 +10,9 @@ export const API_OPTIONS = {
     Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5YTNhMThjMTQ4N2Q3NTM2NWU3MmFmNTNjMDAyYTU1NiIsIm5iZiI6MTc2NTAxMzUzMi43Miwic3ViIjoiNjkzM2Y4MWM4NmJhYmRjMTExNGU0NWJkIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.z-KHCcLKmeGWPwQfd5ZcOyGo0lpTh3lcxxxpuZ2BStU'
   }
 };
+
+export const SUPPORTED_LANGUAGES = [
+  {identifier: "en", name: "English"},
+  {identifier: "hindi" , name: "Hindi"},
+  {identifier: "spanish:", name: "Spanish"},
+];

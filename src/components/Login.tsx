@@ -160,8 +160,6 @@
 // export default Login; 
 
 
-
-
 import { useState } from "react";
 import { ValidationFn } from "../utils/validate";
 import {
@@ -175,7 +173,7 @@ import { useNavigate } from "react-router-dom";
 import type { RootState } from "../utils/appStore";
 import { login } from "../utils/userSlice";
 
-// ⭐ IMPORT YOUR ANIMATED BACKGROUND + TITLE
+// ⭐ Animated background + title
 import ShootingStarsBackground from "../animatedBg/ShootingStarsBackground";
 import AnimatedTitle from "../animatedBg/AnimatedTitle";
 
@@ -239,95 +237,105 @@ function Login() {
   };
 
   return (
-    <div className="relative w-full min-h-screen text-white overflow-hidden">
+    <div className="relative min-h-screen flex flex-col items-center justify-center text-white overflow-hidden">
+      {/* ⭐ Fullscreen animated background */}
+      <ShootingStarsBackground  
+         starCount={400}
+        shootingChance={0.05}
+        maxShooting={4}
+      />
 
-      {/* ⭐ FULL SCREEN BACKGROUND */}
-      <ShootingStarsBackground />
+      {/* 🔥 Logo */}
+      <div className="relative z-10 mt-8 mb-6">
+        <AnimatedTitle />
+      </div>
 
-      {/* 🔥 Animated Logo Title */}
-      <AnimatedTitle />
-
-      {/* CENTER CARD */}
-      <div className="flex justify-center items-center min-h-screen px-4">
-
+      {/* 🔥 Center Card */}
+      <div className="relative z-10 w-full flex justify-center items-center flex-1 pb-5 px-4">
         <form
           onSubmit={handleSubmit}
           className="
-            relative z-20
-            px-10 py-12 w-full max-w-md
-            rounded-2xl
-            bg-black/60 backdrop-blur-xl
-            border border-red-600/20
-            shadow-[0_0_40px_rgba(255,0,0,0.35)]
+            w-full 
+            max-w-md
+            min-h-[340px]
+            px-10 py-10
+            rounded-3xl
+            bg-black/70 
+            backdrop-blur-xl
+            border border-red-600/40
+            shadow-[0_0_45px_rgba(255,0,0,0.50)]
+            flex flex-col
           "
         >
-          <h1 className="text-3xl font-bold mb-8">
+          <h1 className="text-2xl font-bold mb-6 text-center">
             {isSignInForm ? "Sign In" : "Sign Up"}
           </h1>
 
-          {!isSignInForm && (
+          <div className="flex-1 flex flex-col gap-4">
+            {!isSignInForm && (
+              <input
+                type="text"
+                placeholder="Full Name"
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+                className="
+                  w-full px-4 py-3
+                  bg-black/40 text-white
+                  border border-red-600/40 
+                  rounded-xl outline-none
+                  focus:border-red-500 focus:ring-2 focus:ring-red-600/40
+                "
+              />
+            )}
+
             <input
-              type="text"
-              placeholder="Full Name"
-              value={formData.name}
+              type="email"
+              placeholder="Email Address"
+              value={formData.email}
               onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
+                setFormData({ ...formData, email: e.target.value })
               }
               className="
-                w-full p-4 mb-5 
+                w-full px-4 py-3
                 bg-black/40 text-white
-                border border-red-600/30 
-                rounded-xl
+                border border-red-600/40 
+                rounded-xl outline-none
                 focus:border-red-500 focus:ring-2 focus:ring-red-600/40
-                transition
               "
             />
-          )}
 
-          <input
-            type="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={(e) =>
-              setFormData({ ...formData, email: e.target.value })
-            }
-            className="
-              w-full p-4 mb-5
-              bg-black/40 text-white
-              border border-red-600/30 
-              rounded-xl
-              focus:border-red-500 focus:ring-2 focus:ring-red-600/40
-              transition
-            "
-          />
+            <input
+              type="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({ ...formData, password: e.target.value })
+              }
+              className="
+                w-full px-4 py-3
+                bg-black/40 text-white
+                border border-red-600/40 
+                rounded-xl outline-none
+                focus:border-red-500 focus:ring-2 focus:ring-red-600/40
+              "
+            />
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={(e) =>
-              setFormData({ ...formData, password: e.target.value })
-            }
-            className="
-              w-full p-4 mb-6
-              bg-black/40 text-white
-              border border-red-600/30 
-              rounded-xl
-              focus:border-red-500 focus:ring-2 focus:ring-red-600/40
-              transition
-            "
-          />
-
-          {errorMsg && <p className="text-red-400 mb-4">{errorMsg}</p>}
+            {errorMsg && (
+              <p className="text-red-400 text-sm text-center">{errorMsg}</p>
+            )}
+          </div>
 
           <button
             type="button"
             onClick={handleButtonClick}
             className="
-              w-full py-4 text-lg font-semibold
-              bg-red-600 rounded-xl 
+              mt-3 h-10
+              w-full py-3.5 text-lg font-bold
+              bg-red-600 rounded-xl
               hover:bg-red-700
-              shadow-[0_0_25px_rgba(255,0,0,0.6)]
+              shadow-[0_0_30px_rgba(255,0,0,0.6)]
               transition
             "
           >
@@ -336,7 +344,7 @@ function Login() {
 
           <p
             onClick={() => setIsSignInForm(!isSignInForm)}
-            className="mt-8 text-gray-300 text-center cursor-pointer hover:underline"
+            className="mt-6 text-gray-300 text-center cursor-pointer hover:underline text-sm"
           >
             {isSignInForm
               ? "New to Netflix? Sign Up now"

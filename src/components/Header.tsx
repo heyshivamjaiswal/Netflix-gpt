@@ -82,7 +82,7 @@
 
 // export default Header;
 
-// Header.tsx
+/// Header.tsx
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -90,18 +90,17 @@ import { useEffect } from "react";
 import { auth } from "../utils/firebase";
 import { login, logout } from "../utils/userSlice";
 import type { RootState } from "../utils/appStore";
-import { toggleGptSearchView } from "../utils/GptSlice";
-
-// 🔥 Animated title instead of logo image
-import AnimatedTitle from "../animatedBg/AnimatedTitle";
+import { toggleGptSearchView } from "../utils/gptSlice";
+import { SUPPORTED_LANGUAGES } from "../utils/constants";
+import { changeLanguage } from "../utils/configSlice";
 
 function Header() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((store: RootState) => store.user);
   const showGpt = useSelector((store: RootState) => store.gpt.showGptSearch);
+  
 
-  // Track login state (same logic)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -124,7 +123,6 @@ function Header() {
   }, []);
 
   const handleGptSearchClick = () => {
-    // toggle GPT search (logic same)
     dispatch(toggleGptSearchView({ showGptSearch: !showGpt }));
   };
 
@@ -132,87 +130,76 @@ function Header() {
     signOut(auth).then(() => navigate("/"));
   };
 
+const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  dispatch(changeLanguage(e.target.value));
+};
+
+
   const profileLabel = user?.name ?? user?.email ?? "";
   const profileInitial = profileLabel
     ? profileLabel.charAt(0).toUpperCase()
     : "U";
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50">
+    <header className="fixed top-0 left-0 w-full z-40">
       <div
         className="
           flex items-center justify-between
-          px-4 sm:px-6 md:px-10
-          py-3
-          bg-gradient-to-b from-black/90 via-black/60 to-transparent
-          backdrop-blur-md
+          px-6 py-3 
+          bg-gradient-to-b from-black/80 via-black/50 to-transparent
         "
       >
-        {/* 🔴 Animated NetflixGPT title */}
-        <AnimatedTitle
-          wrapperClassName="!w-auto !mt-0 !justify-start"
-          titleClassName="!text-2xl sm:!text-3xl"
-        />
+        {/* Logo text */}
+        <h1 className="text-3xl font-extrabold text-red-600 drop-shadow-[0_0_10px_rgba(255,0,0,0.6)]">
+          CineMind
+        </h1>
 
-        {/* Show only after login */}
         {user.uid && (
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Avatar chip (no image, just initial) */}
-            <div
-              className="
-                hidden sm:flex items-center gap-2 
-                px-3 py-1 
-                rounded-full 
-                bg-white/5 
-                border border-white/15
-                backdrop-blur-sm
-              "
-            >
+            <select onChange={handleLanguageChange}
+            className="p-2 bg-red-600 hover:bg-red-700 
+                text-xs sm:text-sm font-bold text-white
+                px-4 py-1.5 rounded-xl outline-none
+                shadow-[0_0_14px_rgba(255,0,0,0.7)]
+                transition">
+              {SUPPORTED_LANGUAGES.map(lang=> <option key={lang.identifier} value={lang.identifier}>{lang.name}</option>)}
+            </select>
+            <div className="hidden sm:flex items-center gap-2">
               <div
                 className="
-                  w-8 h-8 
-                  rounded-full 
-                  flex items-center justify-center 
+                  w-9 h-9 rounded-full 
                   bg-red-600 
-                  text-sm font-semibold
+                  flex items-center justify-center 
+                  text-white font-semibold
                   shadow-[0_0_12px_rgba(255,0,0,0.7)]
                 "
               >
                 {profileInitial}
               </div>
-              {profileLabel && (
-                <span className="text-xs md:text-sm text-gray-200 max-w-[140px] truncate">
-                  {profileLabel}
-                </span>
-              )}
+              <span className="text-xs md:text-sm text-gray-200 max-w-[150px] truncate">
+                {profileLabel}
+              </span>
             </div>
 
-            {/* AI Search button */}
             <button
               onClick={handleGptSearchClick}
               className="
-                h-9 px-4 
-                rounded-lg 
-                text-xs sm:text-sm md:text-base
-                font-medium
-                bg-red-600 
-                hover:bg-red-700 
-                shadow-[0_0_16px_rgba(255,0,0,0.7)]
+                px-4 py-1.5 rounded-xl
+                bg-red-600 hover:bg-red-700 
+                text-xs sm:text-sm font-medium
+                shadow-[0_0_14px_rgba(255,0,0,0.7)]
                 transition
               "
             >
               AI Search
             </button>
 
-            {/* Sign out */}
             <button
               onClick={handleSignOut}
               className="
                 text-xs sm:text-sm 
-                text-gray-200 
-                hover:text-white 
+                text-gray-200 hover:text-white 
                 hover:underline
-                transition
               "
             >
               Sign Out
@@ -225,4 +212,3 @@ function Header() {
 }
 
 export default Header;
-
