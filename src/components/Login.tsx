@@ -331,8 +331,8 @@ function Login() {
             type="button"
             onClick={handleButtonClick}
             className="
-              mt-3 h-10
-              w-full py-3.5 text-lg font-bold
+              mt-5 h-10
+              w-full py-2 text-lg font-bold
               bg-red-600 rounded-xl
               hover:bg-red-700
               shadow-[0_0_30px_rgba(255,0,0,0.6)]

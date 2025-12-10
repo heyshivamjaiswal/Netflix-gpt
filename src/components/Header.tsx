@@ -131,7 +131,7 @@ function Header() {
   };
 
 const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-  dispatch(changeLanguage(e.target.value));
+  dispatch(changeLanguage({lang:e.target.value}));
 };
 
 
@@ -156,6 +156,7 @@ const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
 
         {user.uid && (
           <div className="flex items-center gap-3 sm:gap-4">
+            {showGpt &&
             <select onChange={handleLanguageChange}
             className="p-2 bg-red-600 hover:bg-red-700 
                 text-xs sm:text-sm font-bold text-white
@@ -164,6 +165,7 @@ const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
                 transition">
               {SUPPORTED_LANGUAGES.map(lang=> <option key={lang.identifier} value={lang.identifier}>{lang.name}</option>)}
             </select>
+            }
             <div className="hidden sm:flex items-center gap-2">
               <div
                 className="
@@ -191,7 +193,7 @@ const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
                 transition
               "
             >
-              AI Search
+              {showGpt ? "Homepage": "AI Search"}
             </button>
 
             <button
