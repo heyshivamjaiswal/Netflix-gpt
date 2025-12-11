@@ -66,14 +66,15 @@ interface VideoTitleProps {
 }
 
 function VideoTitle({ title, overview }: VideoTitleProps) {
-  console.log("VIDEO TITLE RENDERED");
+ 
 
   return (
     <div
       className="
         max-w-2xl 
         flex flex-col
-        gap-4 md:gap-5
+        gap-4 md:gap-5 
+        relative top-25
         drop-shadow-[0_18px_35px_rgba(0,0,0,0.9)]
       "
     >

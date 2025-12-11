@@ -30,7 +30,6 @@
 
 // export default MovieList;
 
-// MovieList.tsx
 import type { Movie } from "../utils/moviesSlice";
 import MovieCard from "./MovieCard";
 
@@ -44,17 +43,33 @@ function MovieList({ title, movies }: MovieListProps) {
 
   return (
     <section className="w-full">
-      <h2 className="text-white text-xl sm:text-2xl md:text-3xl font-bold px-6 sm:px-10 md:px-12 mb-4 md:mb-5">
+      <h2 className="relative z-30 text-white text- mt-2 sm:text-2xl md:text-3xl font-bold px-6 sm:px-10 md:px-12 mb-4 md:mb-5">
         {title}
       </h2>
 
       <div className="relative px-6 sm:px-10 md:px-12">
-        {/* Left fade */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-14 bg-linear-to-r from-black via-black/80 to-transparent z-10" />
-        {/* Right fade */}
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-14 bg-linear-to-l from-black via-black/80 to-transparent z-10" />
+        {/* Left fade overlay */}
+        <div
+          className="
+            pointer-events-none
+            absolute left-0 top-0 bottom-0 w-10 sm:w-14
+            bg-gradient-to-r from-black via-black/80 to-transparent
+            z-20
+          "
+        />
 
-        <div className="flex overflow-x-auto overflow-y-hidden scrollbar-none pr-4 sm:pr-8">
+        {/* Right fade overlay */}
+        <div
+          className="
+            pointer-events-none
+            absolute right-0 top-0 bottom-0 w-10 sm:w-14
+            bg-gradient-to-l from-black via-black/80 to-transparent
+            z-20
+          "
+        />
+
+        {/* Row: place under fades (z-10) */}
+        <div className="flex overflow-x-auto  scrollbar-none pr-4 sm:pr-8 z-10">
           <div className="flex gap-4 sm:gap-5 md:gap-6">
             {movies.map((m) => (
               <MovieCard key={m.id} postarPath={m.poster_path} />

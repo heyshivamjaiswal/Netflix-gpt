@@ -28,25 +28,16 @@ import MovieList from "./MovieList";
 function SecondaryContainer() {
   const movies = useSelector((s: RootState) => s.movies);
 
-  return (
-    <section className="relative z-30 bg-linear-to-b from-transparent via-black/90 to-black">
-      <div
-        className="
-          relative
-          -mt-24 sm:-mt-32 md:-mt-40 lg:-mt-48
-          pt-12 md:pt-16
-          w-full
-          overflow-x-hidden
-          space-y-14 md:space-y-20
-        "
-      >
-        <MovieList title="Now Playing" movies={movies.nowPlayingMovies || []} />
-        <MovieList title="Popular" movies={movies.nowPlayingMovies || []} />
-        <MovieList title="Top Rated" movies={movies.nowPlayingMovies || []} />
-        <MovieList title="Trending" movies={movies.nowPlayingMovies || []} />
+     return (
+    <div className="relative z-20  -mt-16 sm:-mt-20 md:-mt-24 lg:-mt-28 pb-16">
+      {/* only this wrapper is black — that creates the black strip behind rows */}
+        <div className="relative pt-4 md:pt-6 w-full overflow-x-hidden space-y-10 md:space-y-14">
+          <MovieList title="Now Playing" movies={movies.nowPlayingMovies || []} />
+          <MovieList title="Popular" movies={movies.nowPlayingMovies || []} />
+          <MovieList title="Top Rated" movies={movies.nowPlayingMovies || []} />
+          <MovieList title="Trending" movies={movies.nowPlayingMovies || []} />
+        </div>
       </div>
-    </section>
   );
 }
-
 export default SecondaryContainer;

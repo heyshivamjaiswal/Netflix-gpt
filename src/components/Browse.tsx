@@ -36,7 +36,6 @@ import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import GptSearch from "./GptSearch";
 import Header from "./Header";
 import MainContainer from "./MainContainer";
-import ScrollDarkner from "./ScrollDarkner";
 import SecondaryContainer from "./SecondaryContainer";
 import type { RootState } from "../utils/appStore";
 
@@ -48,16 +47,20 @@ function Browse() {
   useNowPlayingMovies();
 
   return (
-    <div className="min-h-screen bg-black text-white relative">
-      <ScrollDarkner />
+    <div className="min-h-screen 
+     text-white">
+      <Header />
 
       {showGptSearch ? (
         <GptSearch />
       ) : (
         <>
-          <Header />
+          <div className="relative">
           <MainContainer />
+          <div className="bg-black">
           <SecondaryContainer />
+          </div>
+          </div>
         </>
       )}
     </div>
