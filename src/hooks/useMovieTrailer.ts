@@ -2,11 +2,14 @@
 import { useEffect } from "react";
 import { API_OPTIONS } from "../utils/constants";
 import { addTrailerVideo } from "../utils/moviesSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import type { MovieVideoResponse } from "../utils/type";
+import type { RootState } from "../utils/appStore";
 
 const useMovieTrailer = (movieId: number | null | undefined) => {
   const dispatch = useDispatch();
+  
+const trailerVideo = useSelector((store:RootState)=>store.movies.trailerVideo);
 
   useEffect(() => {
     if (!movieId) return; // Safe guard
@@ -24,8 +27,8 @@ const useMovieTrailer = (movieId: number | null | undefined) => {
       dispatch(addTrailerVideo(trailer ?? null));
     };
 
-    getMovieVideo();
-  }, [movieId, dispatch]);
+    !trailerVideo && getMovieVideo();
+  }, []);
 };
 
 export default useMovieTrailer;

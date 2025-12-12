@@ -5,12 +5,18 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 type GptState = {
   showGptSearch: boolean;
   movieNames: string[];
+  movieResults: any[][],
+  searchFor: string,
+  
 }
 
 
 const initialState: GptState  = {
   showGptSearch: false,
   movieNames: [],
+  movieResults: [],
+  searchFor: '',
+ 
 }
 
 const gptSlice = createSlice({
@@ -20,13 +26,16 @@ const gptSlice = createSlice({
         toggleGptSearchView (state, action:PayloadAction<{showGptSearch: boolean}>){
             state.showGptSearch = action.payload.showGptSearch;
         },
-        addGptMovieResult(state, action: PayloadAction<{movieNames: string[]}>){
-         state.movieNames = action.payload.movieNames;
+        addGptMovieResult(state, action: PayloadAction<{movieResults: any[][], movieNames: string[] ,searchFor:string }>){
+      state.movieNames = action.payload.movieNames;
+      state.movieResults = action.payload.movieResults;
+      state.searchFor = action.payload.searchFor;
+     
 
         }
     }
 });
 
-export const { toggleGptSearchView ,addGptMovieResult} = gptSlice.actions;
+export const { toggleGptSearchView ,addGptMovieResult } = gptSlice.actions;
 export const gptReducer = gptSlice.reducer;
  

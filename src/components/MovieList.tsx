@@ -1,39 +1,7 @@
-// import type { Movie } from "../utils/moviesSlice";
-// import MovieCard from "./MovieCard";
-
-// interface MovieListProps {
-//   title: string;
-//   movies: Movie[];
-// }
-
-// function MovieList({ title, movies }: MovieListProps) {
-//   if (!movies) return null;
-
-//   return (
-//     <div className="w-full py-10 mb-14"> 
-//       {/* Section Title */}
-//       <h1 className="text-white text-3xl font-bold px-12 mb-8 tracking-wide">
-//         {title}
-//       </h1>
-
-//       {/* Horizontal Scroll */}
-//       <div className="flex overflow-x-auto overflow-y-hidden scrollbar-none px-12">
-//         <div className="flex gap-6">
-//           {movies.map((m) => (
-//             <MovieCard key={m.id} postarPath={m.poster_path} />
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default MovieList;
-
 import type { Movie } from "../utils/moviesSlice";
 import MovieCard from "./MovieCard";
 
-interface MovieListProps {
+export interface MovieListProps {
   title: string;
   movies: Movie[];
 }
@@ -43,7 +11,7 @@ function MovieList({ title, movies }: MovieListProps) {
 
   return (
     <section className="w-full">
-      <h2 className="relative z-30 text-white text- mt-2 sm:text-2xl md:text-3xl font-bold px-6 sm:px-10 md:px-12 mb-4 md:mb-5">
+      <h2 className="relative z-30 text-white text-lg sm:text-2xl md:text-3xl font-bold px-6 sm:px-10 md:px-12 mb-6 md:mb-5">
         {title}
       </h2>
 

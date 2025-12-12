@@ -55,7 +55,7 @@ function GptSearchBar() {
     const tmdbResults = await Promise.all(
       gptMovies.map((movie)=>searchMovieTMDB(movie))
     );  
-     dispatch(addGptMovieResult({movieNames:tmdbResults}))
+     dispatch(addGptMovieResult({movieNames:gptMovies , movieResults: tmdbResults , searchFor:searchText.current?.value || ""}))
 
     } 
 
@@ -65,13 +65,13 @@ function GptSearchBar() {
       <div
       >
         <form onClick={handleSubmit}
-         className="flex justify-center pt-130 items-center">
+         className="flex justify-center pt-40 items-center">
           <input 
           ref={searchText}
             type="text"
             className="
-              p-3 rounded-2xl text-white w-120
-              bg-black
+              p-3 rounded-2xl text-white font-bold w-120
+              bg-black border-3 border-red-600
               h-12 transition-all duration-500 hover:shadow[0_0_25px_10px_rgba(0,200, 255, 0.8)] hover:scale-95
               outline-none 
               
@@ -88,7 +88,7 @@ function GptSearchBar() {
               hover:bg-red-700 
               transition 
               text-white font-semibold
-              shadow-[0_0_20px_rgba(255,0,0,0.4)]
+              
             "
           >
             {currentLang.search}

@@ -7,9 +7,8 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { useNavigate } from "react-router-dom";
-import type { RootState } from "../utils/appStore";
 import { login } from "../utils/userSlice";
 import { BG_URL } from "../utils/constants";
 
@@ -24,7 +23,7 @@ function Login() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const user = useSelector((store: RootState) => store.user);
+  
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,7 +68,9 @@ function Login() {
     }
 
     // SIGN IN
-    signInWithEmailAndPassword(auth, formData.email, formData.password)
+    signInWithEmailAndPassword(auth,
+       formData.email,
+        formData.password)
       .then(() => navigate("/browse"))
       .catch((error) => {
         setErrorMsg(error.code + " - " + error.message);
@@ -129,17 +130,14 @@ return (
           onChange={(e) =>
             setFormData({ ...formData, password: e.target.value })
           }
-          className="w-full p-4 mb-6 bg-neutral-700 rounded-2xl
-                     border border-black/40 
-                     outline-none"
+          className="w-full p-4 mb-6 bg-neutral-700 rounded-2xl border border-black/40 outline-none"
         />
 
         {errorMsg && <p className="text-red-500 mb-4">{errorMsg}</p>}
 
         <button
-          type="button"
           onClick={handleButtonClick}
-          className="w-28 h-10 bg-red-600  text-lg tracking-wide hover:bg-red-700 transition rounded-lg"
+          className="w-25 md:w-30 h-10 bg-red-600  text-lg tracking-wide hover:bg-red-700 transition rounded-lg"
         >
           {isSignInForm ? "Sign In" : "Sign Up"}
         </button>

@@ -12,15 +12,18 @@ export interface Movie {
 interface MoviesState {
   nowPlayingMovies: Movie[] | null;
   trailerVideo:  MovieVideo | null;
-  popularMovies: MovieType[];
-  topRatedMovies: MovieType[]
+  popularMovies: MovieType[] | null;
+  topRatedMovies: MovieType[] | null;
+  trendingMovies: MovieType[] | null;
 }
 
 const initialState: MoviesState = {
   nowPlayingMovies: null,
   trailerVideo: null,
-  popularMovies:[],
-  topRatedMovies:[]
+  popularMovies:null,
+  topRatedMovies:null,
+  trendingMovies:null,
+  
 
 };
 
@@ -41,6 +44,9 @@ const moviesSlice = createSlice({
     addTopRatedMovies: (state, action: PayloadAction<MovieType[]>) => {
       state.topRatedMovies = action.payload;
     },
+    addTrendingMovies: (state, action: PayloadAction<MovieType[]>) => {
+      state.trendingMovies = action.payload;
+    },
   },
 });
 
@@ -48,5 +54,6 @@ export const {  addNowPlayingMovies,
   addPopularMovies,
   addTopRatedMovies,
   addTrailerVideo,
+  addTrendingMovies,
      } = moviesSlice.actions;
 export const movieReducer = moviesSlice.reducer;

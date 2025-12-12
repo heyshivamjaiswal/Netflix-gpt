@@ -2,6 +2,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Browse from "./Browse";
 import Login from "./Login";
+import GptMoviesSuggestion from "./GptMoviesSuggestion";
 
 function Body() {
   const appRouter = createBrowserRouter([
@@ -12,7 +13,10 @@ function Body() {
     {
       path: "/browse",
       element: <Browse />,
-    },
+    },{
+      path:"browse/searchGpt",
+      element: <GptMoviesSuggestion/>
+    }
   ]);
 
   return (
