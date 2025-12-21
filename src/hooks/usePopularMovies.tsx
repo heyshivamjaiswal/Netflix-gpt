@@ -11,7 +11,7 @@ const usePopularMovies = ()=>{
     const popularMovies = useSelector((store: RootState)=>store.movies.popularMovies)
     const getPopularMovies = async()=>{
         const data = await fetch(
-            'https://api.themoviedb.org/3/movie/popular?language=en-US&page=1',
+            'https://api.themoviedb.org/3/movie/popular',
             API_OPTIONS
         );
         const json = await data.json();
@@ -19,7 +19,7 @@ const usePopularMovies = ()=>{
     };
 
     useEffect(()=>{
-       !popularMovies && getPopularMovies();
+       if(!popularMovies || popularMovies.length === 0) getPopularMovies();
     },[]) 
 }
 

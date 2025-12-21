@@ -6,6 +6,9 @@ import MainContainer from "./MainContainer";
 import SecondaryContainer from "./SecondaryContainer";
 import type { RootState } from "../utils/appStore";
 import usePopularMovies from "../hooks/usePopularMovies";
+import useTopRatedMovies from "../hooks/useTopRatedMovies";
+import useTrendingMovies from "../hooks/useTrendingMovies";
+
 function Browse() {
   const showGptSearch = useSelector(
     (store: RootState) => store.gpt.showGptSearch
@@ -13,10 +16,14 @@ function Browse() {
 
   usePopularMovies();
   useNowPlayingMovies();
+  useTopRatedMovies();
+  useTrendingMovies();
 
   return (
-    <div className="min-h-screen 
-     text-white">
+    <div
+      className="min-h-screen 
+     text-white"
+    >
       <Header />
 
       {showGptSearch ? (
@@ -24,10 +31,10 @@ function Browse() {
       ) : (
         <>
           <div className="relative">
-          <MainContainer />
-          <div className="bg-black">
-          <SecondaryContainer />
-          </div>
+            <MainContainer />
+            <div className="bg-black">
+              <SecondaryContainer />
+            </div>
           </div>
         </>
       )}

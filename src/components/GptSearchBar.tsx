@@ -65,7 +65,7 @@ function GptSearchBar() {
       <div
       >
         <form onClick={handleSubmit}
-         className="flex justify-center pt-40 items-center">
+         className="flex justify-center pt-38 items-center">
           <input 
           ref={searchText}
             type="text"
@@ -83,6 +83,8 @@ function GptSearchBar() {
             className="
               ml-3 px-5 py-2
               h-10
+              sm:h-10
+              sm:w-20
               rounded-2xl 
               bg-red-600 
               hover:bg-red-700 

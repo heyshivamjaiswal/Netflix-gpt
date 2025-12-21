@@ -1,17 +1,17 @@
-import { createSlice} from "@reduxjs/toolkit";
-import type {PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
 import type { MovieType, MovieVideo } from "./type";
 
 export interface Movie {
   id: number;
   title: string;
-  poster_path?: string;
+  poster_path?: string | null;
   overview: string;
 }
 
 interface MoviesState {
   nowPlayingMovies: Movie[] | null;
-  trailerVideo:  MovieVideo | null;
+  trailerVideo: MovieVideo | null;
   popularMovies: MovieType[] | null;
   topRatedMovies: MovieType[] | null;
   trendingMovies: MovieType[] | null;
@@ -20,11 +20,9 @@ interface MoviesState {
 const initialState: MoviesState = {
   nowPlayingMovies: null,
   trailerVideo: null,
-  popularMovies:null,
-  topRatedMovies:null,
-  trendingMovies:null,
-  
-
+  popularMovies: null,
+  topRatedMovies: null,
+  trendingMovies: null,
 };
 
 const moviesSlice = createSlice({
@@ -34,10 +32,10 @@ const moviesSlice = createSlice({
     addNowPlayingMovies: (state, action: PayloadAction<Movie[]>) => {
       state.nowPlayingMovies = action.payload;
     },
-     addTrailerVideo: (state, action: PayloadAction<MovieVideo | null>) => {
+    addTrailerVideo: (state, action: PayloadAction<MovieVideo | null>) => {
       state.trailerVideo = action.payload;
     },
-     addPopularMovies: (state, action: PayloadAction<MovieType[]>) => {
+    addPopularMovies: (state, action: PayloadAction<MovieType[]>) => {
       state.popularMovies = action.payload;
     },
 
@@ -50,10 +48,11 @@ const moviesSlice = createSlice({
   },
 });
 
-export const {  addNowPlayingMovies,
+export const {
+  addNowPlayingMovies,
   addPopularMovies,
   addTopRatedMovies,
   addTrailerVideo,
   addTrendingMovies,
-     } = moviesSlice.actions;
+} = moviesSlice.actions;
 export const movieReducer = moviesSlice.reducer;

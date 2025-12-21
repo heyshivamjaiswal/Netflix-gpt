@@ -3,15 +3,16 @@ import type { RootState } from "../utils/appStore";
 import VideoBackground from "./VideoBackground";
 import VideoTitle from "./VideoTitle";
 
-
 function MainContainer() {
-  const movies = useSelector((s: RootState) => s.movies.nowPlayingMovies);
+  const movies = useSelector(
+    (store: RootState) => store.movies.nowPlayingMovies
+  );
   if (!movies) return null;
 
   const movie = movies[0];
   if (!movie?.id) return null;
 
-   return (
+  return (
     <div className="relative  z-10 w-full h-[90vh]">
       <VideoBackground movieId={movie.id} />
 
@@ -22,4 +23,4 @@ function MainContainer() {
   );
 }
 
-export default MainContainer
+export default MainContainer;

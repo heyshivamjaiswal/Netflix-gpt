@@ -1,0 +1,27 @@
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../utils/appStore";
+import { API_OPTIONS } from "../utils/constants";
+import { addTrendingMovies } from "../utils/moviesSlice";
+import { useEffect } from "react";
+
+const useTrendingMovies = () => {
+  const dispatch = useDispatch();
+
+  const trendingMovies = useSelector(
+    (store: RootState) => store.movies.trendingMovies
+  );
+  const getTrendingMovies = async () => {
+    const data = await fetch(
+      "https://api.themoviedb.org/3/movie/upcoming?language=en-US&page=1",
+      API_OPTIONS
+    );
+    const json = await data.json();
+    dispatch(addTrendingMovies(json.results));
+  };
+
+  useEffect(() => {
+    if (!trendingMovies || trendingMovies.length === 0) getTrendingMovies();
+  }, [trendingMovies]);
+};
+
+export default useTrendingMovies;

@@ -8,13 +8,13 @@ export interface MovieVideo {
   published_at: string;
   site: string;
   size: number;
-  type: string; 
-};
+  type: string;
+}
 
 export interface MovieVideoResponse {
-    id:number;
-    results: MovieVideo[];
-};
+  id: number;
+  results: MovieVideo[];
+}
 
 export interface MovieType {
   adult: boolean;
@@ -31,4 +31,3 @@ export interface MovieType {
   video: boolean;
   vote_average: number;
 }
-

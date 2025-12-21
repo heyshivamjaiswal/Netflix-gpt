@@ -13,10 +13,11 @@ function Body() {
     {
       path: "/browse",
       element: <Browse />,
-    },{
-      path:"browse/searchGpt",
-      element: <GptMoviesSuggestion/>
-    }
+    },
+    {
+      path: "/browse/searchGpt",
+      element: <GptMoviesSuggestion />,
+    },
   ]);
 
   return (

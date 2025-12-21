@@ -11,7 +11,7 @@ const useNowPlayingMovies = ()=>{
      const nowPlayingMovies = useSelector((store:RootState)=>store.movies.nowPlayingMovies);
 
      const getNowPlaying = async ()=>{
-        const data = await fetch('https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1',
+        const data = await fetch('https://api.themoviedb.org/3/movie/now_playing',
             API_OPTIONS
         );
         const json  = await data.json();
@@ -19,7 +19,7 @@ const useNowPlayingMovies = ()=>{
      };
 
      useEffect(()=>{
-      !nowPlayingMovies && getNowPlaying()  
+      if (!nowPlayingMovies || nowPlayingMovies.length ===0) getNowPlaying()  
      },[])
 }
 
