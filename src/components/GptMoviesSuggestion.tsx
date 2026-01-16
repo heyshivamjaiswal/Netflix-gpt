@@ -1,61 +1,70 @@
 import { useSelector } from "react-redux";
 import type { RootState } from "../utils/appStore";
 import MovieList from "./MovieList";
+import Skeleton from "./Skeleton";
 
 function GptMoviesSuggestion() {
-  const { movieResults, movieNames, searchFor } = useSelector(
+  const { movieResults, movieNames, searchFor, loading, error } = useSelector(
     (store: RootState) => store.gpt
   );
-  if (!searchFor) return null;
 
-  if (movieNames.length === 0 || movieResults.length === 0) return null;
+  if (!searchFor) return null;
+  if (error) return null;
 
   return (
-    <div className=" min-h-screen pb-20 pt-8 px-5">
-      <div
-        className="
-        relative
-        w-75 
-        pt-2
-        mb-5
-        h-12
-        rounded-2xl
-        overflow-hidden
-        bg-white/10
-        backdrop-blur-2xl
-        border border-white/15
-        shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
-      >
-        <h1 className="text-xl sm:text-2xl font-bold ml-5 mb-6">
-          Result for: <span className="text-red-500">{searchFor}</span>
+    <div className="px-4 sm:px-8 md:px-12 pb-24 space-y-14">
+      {/* Header */}
+      <div className="mb-16">
+        <h1 className="text-2xl sm:text-3xl font-bold">
+          Results for{" "}
+          <span className="text-white/70 font-medium">“{searchFor}”</span>
         </h1>
       </div>
-      <div className="space-y-12">
-        {movieNames.map((movieName, index) => (
+
+      {/* Loading Skeleton */}
+      {loading &&
+        Array(3)
+          .fill(0)
+          .map((_, i) => (
+            <div
+              key={i}
+              className="rounded-2xl bg-white/5 border border-white/10 p-8"
+            >
+              <Skeleton className="h-6 w-48 mb-8" />
+              <div className="flex gap-5">
+                {Array(8)
+                  .fill(0)
+                  .map((_, j) => (
+                    <Skeleton
+                      key={j}
+                      className="w-[130px] sm:w-[170px] h-[220px] sm:h-[250px]"
+                    />
+                  ))}
+              </div>
+            </div>
+          ))}
+
+      {/* Real Results */}
+      {!loading &&
+        movieNames.map((movieName, index) => (
           <div
             key={movieName}
             className="
-        relative
-        w-full 
-        rounded-2xl
-        overflow-hidden
-        bg-white/10
-        backdrop-blur-2xl
-        border border-white/15
-        shadow-[0_10px_40px_rgba(0,0,0,0.6)]
-      "
+              rounded-2xl
+              bg-white/5
+              backdrop-blur-xl
+              border border-white/10
+              shadow-[0_10px_40px_rgba(0,0,0,0.6)]
+              py-10
+            "
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/30 pointer-events-none" />
-            <div className="relative z-10 py-8">
-              <MovieList
-                title={movieName}
-                movies={movieResults[index] || []}
-                showFade={false}
-              />
-            </div>
+            <MovieList
+              title={movieName}
+              movies={movieResults[index] || []}
+              showFade={false}
+            />
           </div>
         ))}
-      </div>
     </div>
   );
 }

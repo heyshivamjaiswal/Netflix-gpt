@@ -5,98 +5,165 @@ import type { LangKey } from "../utils/languageConst";
 import { useRef } from "react";
 import groq from "../utils/groqAi";
 import { API_OPTIONS } from "../utils/constants";
-import { addGptMovieResult } from "../utils/gptSlice";
-
+import {
+  addGptMovieResult,
+  startGptSearch,
+  setGptError,
+} from "../utils/gptSlice";
+import { changeLanguage } from "../utils/configSlice";
 
 function GptSearchBar() {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const loading = useSelector((store: RootState) => store.gpt.loading);
 
-  const searchText = useRef<HTMLInputElement| null>(null);
-  const langKey = useSelector((store:RootState)=>store.config.lang) as  LangKey;
- const currentLang =
-    lang[langKey as keyof typeof lang] ?? lang.en;
+  const searchText = useRef<HTMLInputElement | null>(null);
 
-    const searchMovieTMDB = async (movie:string)=>{
-      const data = await fetch(
-        "https://api.themoviedb.org/3/search/movie?query="+
-        movie+
+  const langKey = useSelector((store: RootState) => store.config.lang) as LangKey;
+  const currentLang = lang[langKey] ?? lang.en;
+
+  const searchMovieTMDB = async (movie: string) => {
+    const data = await fetch(
+      "https://api.themoviedb.org/3/search/movie?query=" +
+        movie +
         "&include_adult=false&language=en-US&page=1",
-        API_OPTIONS
+      API_OPTIONS
+    );
+    const json = await data.json();
+    return json.results;
+  };
+
+  const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    dispatch(changeLanguage({ lang: e.target.value }));
+  };
+
+  const handleGptSearchClick = async () => {
+    const query = searchText.current?.value?.trim();
+    if (!query) return;
+
+    try {
+      dispatch(startGptSearch({ searchFor: query }));
+
+      const gptQuery =
+        "Act as a Movie Recommendation system and suggest some movies for the query :" +
+        query +
+        ". only give names of 5 movies, comma separated.";
+
+      const gptResults = await groq.chat.completions.create({
+        messages: [{ role: "user", content: gptQuery }],
+        model: "openai/gpt-oss-20b",
+      });
+
+      const rawText = gptResults.choices[0]?.message?.content || "";
+
+      const gptMovies = rawText
+        .split(",")
+        .map((m) => m.trim())
+        .filter(Boolean);
+
+      if (gptMovies.length === 0) {
+        throw new Error("AI returned empty result");
+      }
+
+      const tmdbResults = await Promise.all(
+        gptMovies.map((movie) => searchMovieTMDB(movie))
       );
-      const json = await data.json();
-      return json.results;
+
+      dispatch(
+        addGptMovieResult({
+          movieNames: gptMovies,
+          movieResults: tmdbResults,
+        })
+      );
+    } catch (err) {
+      console.error(err);
+      dispatch(
+        setGptError(
+          "Something went wrong while fetching recommendations. Please try again."
+        )
+      );
     }
+  };
 
-   const handleGptSearchClick = async ()=>{
-    console.log(searchText.current?.value || "")
-    //make api call to gpt api and get movie results
-     
-    const gptQuery = "Act as a Moive Recommendation system and suggest some movies for the query :"+
-    searchText.current?.value + 
-    ".only give names of 5 movies , comma seperated like the example result given ahead. Example Gadar , Sholey , Don , Golmal , Krish";
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleGptSearchClick();
+  };
 
-    const gptResults = await groq.chat.completions.create({
-         messages: [
-      {
-        role: "user",
-        content: gptQuery,
-      }, 
-    ],
-    model: "openai/gpt-oss-20b"
-    })
-    console.log(gptResults.choices[0]?.message.content || ""); 
-
-    const rawText = gptResults.choices[0]?.message?.content || "";
-    const gptMovies = rawText.split(",")
-    .map((m)=>m.trim())
-    .filter(Boolean);
-
-
-    const tmdbResults = await Promise.all(
-      gptMovies.map((movie)=>searchMovieTMDB(movie))
-    );  
-     dispatch(addGptMovieResult({movieNames:gptMovies , movieResults: tmdbResults , searchFor:searchText.current?.value || ""}))
-
-    } 
-
-   const handleSubmit = (e: React.FormEvent)=> e.preventDefault();
-   
   return (
-      <div
-      >
-        <form onClick={handleSubmit}
-         className="flex justify-center pt-38 items-center">
-          <input 
-          ref={searchText}
-            type="text"
-            className="
-              p-3 rounded-2xl text-white font-bold w-120
-              bg-black border-3 border-red-600
-              h-12 transition-all duration-500 hover:shadow[0_0_25px_10px_rgba(0,200, 255, 0.8)] hover:scale-95
-              outline-none 
-              
-            "
-            placeholder={currentLang.gptSearchPlaceholder}
-          />
+    <form
+      onSubmit={handleSubmit}
+      className="
+        flex flex-col sm:flex-row gap-3
+        bg-white/5
+        border border-white/10
+        rounded-2xl
+        p-3
+        w-full
+      "
+    >
+      <div className="flex gap-3 w-full">
+        {/* Language Selector */}
+        <select
+          value={langKey}
+          onChange={handleLanguageChange}
+          className="
+            h-10
+            px-3
+            rounded-xl
+            bg-black/40
+            border border-white/10
+            text-white
+            text-sm
+            outline-none
+            shrink-0
+          "
+        >
+          <option value="en">English</option>
+          <option value="hindi">हिंदी</option>
+          <option value="spanish">Español</option>
+        </select>
 
-          <button onClick={handleGptSearchClick}
-            className="
-              ml-3 px-5 py-2
-              h-10
-              sm:h-10
-              sm:w-20
-              rounded-2xl 
-              bg-red-600 
-              hover:bg-red-700 
-              transition 
-              text-white font-semibold
-              
-            "
-          >
-            {currentLang.search}
-          </button>
-        </form>
+        {/* Search Input */}
+        <input
+          ref={searchText}
+          type="text"
+          className="
+            flex-1
+            min-w-0
+            h-10
+            px-4
+            rounded-xl
+            bg-black/40
+            border border-white/10
+            text-white
+            placeholder-gray-500
+            outline-none
+            focus:border-white/20
+          "
+          placeholder={currentLang.gptSearchPlaceholder}
+        />
       </div>
+
+      {/* Search Button */}
+      <button
+        type="submit"
+        disabled={loading}
+        className="
+          h-10
+          px-6
+          rounded-xl
+          bg-white text-black
+          hover:bg-white/90
+          transition
+          font-medium
+          disabled:opacity-50
+          disabled:cursor-not-allowed
+          w-full sm:w-auto
+        "
+      >
+        {loading ? "Searching..." : currentLang.search}
+      </button>
+    </form>
   );
 }
 

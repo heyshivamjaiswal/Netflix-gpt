@@ -1,22 +1,45 @@
 import { IMG_CDN } from "../utils/constants";
+import { useNavigate } from "react-router-dom";
 
 interface MovieCardProps {
   postarPath?: string | null | undefined;
   title: string;
+  movieId: number;
 }
 
-function MovieCard({ postarPath, title }: MovieCardProps) {
+function MovieCard({ postarPath, title, movieId }: MovieCardProps) {
+  const navigate = useNavigate();
+
   if (!postarPath) return null;
+
   return (
-    <div className=" relative w-[130px] sm:w-[170px] h-[220px] sm:h-[250px] shrink- scrollbar-none rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 hover:-translate-y-1">
+    <div
+      onClick={() => navigate(`/browse/movie/${movieId}`)}
+      className="
+        relative
+        w-[110px] 
+        sm:w-[140px] 
+        md:w-[170px] 
+        h-[170px] 
+        sm:h-[210px] 
+        md:h-[250px]
+        shrink-0
+        rounded-lg
+        overflow-hidden
+        cursor-pointer
+        transition-transform
+        duration-300
+        hover:scale-105
+        hover:-translate-y-1
+      "
+    >
       <img
         src={IMG_CDN + postarPath}
         alt="Movie poster"
-        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 block"
+        className="w-full h-full object-cover"
         draggable={false}
         title={title}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     </div>
   );
 }

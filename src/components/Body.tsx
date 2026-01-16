@@ -1,30 +1,18 @@
-// Body.tsx
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Browse from "./Browse";
 import Login from "./Login";
-import GptMoviesSuggestion from "./GptMoviesSuggestion";
+import GptSearch from "./GptSearch";
+import MovieDetails from "./MovieDetails";
 
 function Body() {
   const appRouter = createBrowserRouter([
-    {
-      path: "/",
-      element: <Login />,
-    },
-    {
-      path: "/browse",
-      element: <Browse />,
-    },
-    {
-      path: "/browse/searchGpt",
-      element: <GptMoviesSuggestion />,
-    },
+    { path: "/", element: <Login /> },
+    { path: "/browse", element: <Browse /> },
+    { path: "/browse/searchGpt", element: <GptSearch /> }, // ✅ FULL PAGE
+    { path: "/browse/movie/:movieId", element: <MovieDetails /> },
   ]);
 
-  return (
-    <div>
-      <RouterProvider router={appRouter} />
-    </div>
-  );
+  return <RouterProvider router={appRouter} />;
 }
 
 export default Body;
